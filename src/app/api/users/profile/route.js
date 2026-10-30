@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { verifyToken, extractToken } from "@/lib/auth";
+import bcrypt from "bcryptjs";
 
 // GET /api/users/profile - Get current user's profile
 export async function GET(request) {
@@ -130,7 +131,6 @@ export async function PUT(request) {
       });
 
       // Verify current password
-      const bcrypt = await import("bcryptjs");
       const isValid = await bcrypt.compare(
         currentPassword,
         userWithPassword.password,

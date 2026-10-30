@@ -6,6 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "node --import ./tests/helpers/register.mjs --test \"tests/**/*.test.mjs\"",
+    "test:watch": "node --import ./tests/helpers/register.mjs --test --watch \"tests/**/*.test.mjs\"",
+    "test:verbose": "TEST_VERBOSE=1 node --import ./tests/helpers/register.mjs --test \"tests/**/*.test.mjs\"",
+    "test:coverage": "node --import ./tests/helpers/register.mjs --test --experimental-test-coverage \"tests/**/*.test.mjs\"",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev"
